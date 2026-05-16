@@ -1,12 +1,15 @@
 extends CharacterBody3D
+@export var agilidade = 4
+
 @export_group("Player Move")
-@export var SPEED = 5.0
+@onready var SPEED = agilidade + 2
 @export var JUMP_VELOCITY = 4.5
 @onready var raycast = $Camera/rc_visao
 
 @export_group("Atributos")
 @export var vida = 100
-@export var dano: int = 15
+@export var forca = 15
+var equipamento = 5
 
 
 
@@ -33,14 +36,18 @@ func _physics_process(delta: float) -> void:
 			var colisor = raycast.get_collider()
 			if colisor.is_in_group("enemy"):
 				if colisor.has_method("receber_dano"):
+					var dano = forca + equipamento
 					colisor.receber_dano(dano)
+					print(forca)
 					print(colisor.escudo)
 					print(colisor.vida)
 					if colisor.vida <= 0:
 						print("morreu")
-					
-
-	#fim
+		elif Input.is_action_just_pressed("interagir"):
+			var colisor = raycast.get_collider()
+			if colisor.is_in_group("dado"):
+				colisor.rolar_dado()
+				forca = colisor.resultado + forca
 
 @export_group("Camera")
 @onready var camera = $Camera

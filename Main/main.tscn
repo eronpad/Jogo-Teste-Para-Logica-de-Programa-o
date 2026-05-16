@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c68rjbu6oep7s" path="res://Main/character_body_3d.gd" id="1_yh5la"]
 [ext_resource type="Script" uid="uid://82dhv6in3lvk" path="res://Main/enemy.gd" id="2_2w1kt"]
+[ext_resource type="Script" uid="uid://bjwtdo3jtrxfa" path="res://Main/arvore_media.gd" id="3_qvhan"]
+[ext_resource type="Script" uid="uid://bo7clf1xuna0v" path="res://Main/dado.gd" id="4_eunhr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yh5la"]
 sky_top_color = Color(0.31083646, 0.37368068, 0.45743507, 1)
@@ -23,8 +25,13 @@ tonemap_mode = 2
 [sub_resource type="BoxMesh" id="BoxMesh_yh5la"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yh5la"]
+size = Vector3(1, 9.8272705, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2w1kt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k3v36"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_liyct"]
 
 [node name="Main" type="Node3D" unique_id=527014775]
 
@@ -70,17 +77,39 @@ transform = Transform3D(0.1, 0, -1.4210855e-15, 0, 0.1, 0, 1.4210855e-15, 0, 0.1
 unique_name_in_owner = true
 transform = Transform3D(0.34999987, 2.4158445e-14, -5.2939554e-22, 0, -7.599593e-08, -0.3269787, -4.9737974e-15, 1.6999995, -3.72529e-08, -6.315552e-15, 0.07035017, -0.44441748)
 
-[node name="Coin?" type="Node3D" parent="." unique_id=6319339]
+[node name="objs" type="Node3D" parent="." unique_id=6319339]
 transform = Transform3D(1, 0, -1.4210855e-14, 3.6780403e-15, 0.9659258, 0.25881907, 1.3726631e-14, -0.25881907, 0.9659258, 0, 1.5638934, -0.2165668)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Coin?" unique_id=962166932]
+[node name="arvore_pai" type="StaticBody3D" parent="objs" unique_id=962166932]
 transform = Transform3D(0.5, 1.83902e-15, -2.4211166e-16, -1.8390195e-15, 0.4829629, -0.12940952, -2.4211293e-16, 0.12940952, 0.4829629, -5.7611e-14, -0.18713236, -4.0540137)
 script = ExtResource("2_2w1kt")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Coin?/StaticBody3D" unique_id=1095859404]
-transform = Transform3D(1, 0, 0, -2.1175826e-22, 1, 0, 8.4703295e-22, 0, 1, 0, 0, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="objs/arvore_pai" unique_id=1095859404]
+transform = Transform3D(1, 0, 0, -2.1175826e-22, 1, 0, 8.4703295e-22, 0, 1, 0, 4.4136353, 0)
 shape = SubResource("BoxShape3D_yh5la")
 
-[node name="mesh_coin" type="MeshInstance3D" parent="Coin?/StaticBody3D" unique_id=509156575]
-transform = Transform3D(1, 0, 0, -2.1175826e-22, 1, 0, 8.4703295e-22, 0, 1, 0, 0, 0)
+[node name="mesh_coin" type="MeshInstance3D" parent="objs/arvore_pai" unique_id=509156575]
+transform = Transform3D(1, 0, 0, -2.1175826e-22, 10.022401, 0, 8.4703295e-22, 0, 1, 0, 4.4382305, 0)
 mesh = SubResource("BoxMesh_2w1kt")
+
+[node name="arvore_media" type="StaticBody3D" parent="objs/arvore_pai" unique_id=1696662328]
+transform = Transform3D(0.8, 2.9424322e-15, 1.0981306e-14, -2.9424315e-15, 0.79999995, -2.3841856e-08, -1.0981305e-14, 2.3841856e-08, 0.79999995, 4, 0.06609893, 0.05999279)
+script = ExtResource("3_qvhan")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="objs/arvore_pai/arvore_media" unique_id=171740580]
+transform = Transform3D(1, 0, 0, -2.1175826e-22, 1, 0, 8.4703295e-22, 0, 1, 0, 4.4136353, 0)
+shape = SubResource("BoxShape3D_yh5la")
+
+[node name="mesh_coin" type="MeshInstance3D" parent="objs/arvore_pai/arvore_media" unique_id=823964723]
+transform = Transform3D(1, 0, 0, -2.1175826e-22, 10.022401, 0, 8.4703295e-22, 0, 1, 0, 4.4382305, 0)
+mesh = SubResource("BoxMesh_2w1kt")
+
+[node name="dado" type="StaticBody3D" parent="objs" unique_id=1661886464]
+script = ExtResource("4_eunhr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="objs/dado" unique_id=1063775293]
+transform = Transform3D(0.7, 2.5746276e-15, -3.3895302e-16, -2.5746267e-15, 0.67614806, -0.18117335, -3.3895924e-16, 0.18117335, 0.67614806, 4.1810155, -1.0619981, -0.28456157)
+shape = SubResource("BoxShape3D_k3v36")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="objs/dado/CollisionShape3D" unique_id=393876059]
+mesh = SubResource("BoxMesh_liyct")
