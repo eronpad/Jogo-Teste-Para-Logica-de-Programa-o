@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://dgugxf82xijxr"]
+
+[ext_resource type="Script" uid="uid://c68rjbu6oep7s" path="res://Main/character_body_3d.gd" id="1_yh5la"]
+[ext_resource type="Script" uid="uid://82dhv6in3lvk" path="res://Main/enemy.gd" id="2_2w1kt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yh5la"]
+sky_top_color = Color(0.31083646, 0.37368068, 0.45743507, 1)
+sky_horizon_color = Color(0.5771296, 0.58509064, 0.5970292, 1)
+ground_horizon_color = Color(0.5771296, 0.58509064, 0.5970292, 1)
+
+[sub_resource type="Sky" id="Sky_2w1kt"]
+sky_material = SubResource("ProceduralSkyMaterial_yh5la")
+
+[sub_resource type="Environment" id="Environment_qvhan"]
+background_mode = 2
+sky = SubResource("Sky_2w1kt")
+tonemap_mode = 2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0xm2m"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_h2yge"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yh5la"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yh5la"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_2w1kt"]
+
+[node name="Main" type="Node3D" unique_id=527014775]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=231993382]
+environment = SubResource("Environment_qvhan")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=798470414]
+transform = Transform3D(0.35836798, 0.030953027, -0.93306714, 0, 0.9994502, 0.03315518, 0.9335804, -0.011881755, 0.35817096, 0, 0, 0)
+light_energy = 1.25
+shadow_enabled = true
+directional_shadow_max_distance = 1.0
+
+[node name="Mapa" type="Node3D" parent="." unique_id=569956098]
+
+[node name="csg_chao" type="CSGBox3D" parent="Mapa" unique_id=428968623]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -0.27895045, 0)
+operation = 1
+use_collision = true
+size = Vector3(1, 0.06518555, 1)
+
+[node name="Player" type="Node3D" parent="." unique_id=1691359433]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -0.27895045, 0)
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="Player" unique_id=1555911839]
+script = ExtResource("1_yh5la")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/CharacterBody3D" unique_id=88824500]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.11641011, 0)
+shape = SubResource("CapsuleShape3D_0xm2m")
+
+[node name="mesh_corpo" type="MeshInstance3D" parent="Player/CharacterBody3D/CollisionShape3D" unique_id=65360546]
+mesh = SubResource("CapsuleMesh_h2yge")
+
+[node name="mesh_rosto" type="MeshInstance3D" parent="Player/CharacterBody3D" unique_id=1696184805]
+transform = Transform3D(0.035, 0, 0, 0, 0.03269789, 0, 0, 0, 0.05, 0, 0.1791774, -0.04672542)
+mesh = SubResource("BoxMesh_yh5la")
+
+[node name="Camera" type="Camera3D" parent="Player/CharacterBody3D" unique_id=272865774]
+unique_name_in_owner = true
+transform = Transform3D(0.1, 0, -1.4210855e-15, 0, 0.1, 0, 1.4210855e-15, 0, 0.1, 0, 0.18361634, -0.019093394)
+
+[node name="rc_visao" type="RayCast3D" parent="Player/CharacterBody3D/Camera" unique_id=1171764241]
+unique_name_in_owner = true
+transform = Transform3D(0.34999987, 2.4158445e-14, -5.2939554e-22, 0, -7.599593e-08, -0.3269787, -4.9737974e-15, 1.6999995, -3.72529e-08, -6.315552e-15, 0.07035017, -0.44441748)
+
+[node name="Coin?" type="Node3D" parent="." unique_id=6319339]
+transform = Transform3D(1, 0, -1.4210855e-14, 3.6780403e-15, 0.9659258, 0.25881907, 1.3726631e-14, -0.25881907, 0.9659258, 0, 1.5638934, -0.2165668)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Coin?" unique_id=962166932]
+transform = Transform3D(0.5, 1.83902e-15, -2.4211166e-16, -1.8390195e-15, 0.4829629, -0.12940952, -2.4211293e-16, 0.12940952, 0.4829629, -5.7611e-14, -0.18713236, -4.0540137)
+script = ExtResource("2_2w1kt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Coin?/StaticBody3D" unique_id=1095859404]
+transform = Transform3D(1, 0, 0, -2.1175826e-22, 1, 0, 8.4703295e-22, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_yh5la")
+
+[node name="mesh_coin" type="MeshInstance3D" parent="Coin?/StaticBody3D" unique_id=509156575]
+transform = Transform3D(1, 0, 0, -2.1175826e-22, 1, 0, 8.4703295e-22, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_2w1kt")

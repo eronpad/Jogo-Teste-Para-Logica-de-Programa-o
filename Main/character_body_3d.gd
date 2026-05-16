@@ -1,0 +1,55 @@
+extends CharacterBody3D
+@export_group("Player Move")
+@export var SPEED = 5.0
+@export var JUMP_VELOCITY = 4.5
+@onready var raycast = $Camera/rc_visao
+
+@export_group("Atributos")
+@export var vida = 100
+@export var dano: int = 15
+
+
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	if Input.is_action_just_pressed("pular") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	var input_dir := Input.get_vector("andar_esquerda", "andar_direita", "andar_frente", "andar_atras")
+	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if direction:
+		velocity.x = direction.x * SPEED
+		velocity.z = direction.z * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.z = move_toward(velocity.z, 0, SPEED)
+	move_and_slide()
+	
+	#colisao com raycast
+	if raycast.is_colliding():
+		if Input.is_action_just_pressed("bater"):
+			var colisor = raycast.get_collider()
+			if colisor.is_in_group("enemy"):
+				if colisor.has_method("receber_dano"):
+					colisor.receber_dano(dano)
+					print(colisor.escudo)
+					print(colisor.vida)
+					if colisor.vida <= 0:
+						print("morreu")
+					
+
+	#fim
+
+@export_group("Camera")
+@onready var camera = $Camera
+@export var sensibilidade = .015
+var max_range = deg_to_rad(30)
+var min_range = deg_to_rad(-45)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		rotate_y(-event.relative.x * sensibilidade)
+		camera.rotate_x(-event.relative.y * sensibilidade)
+		camera.rotation.x = clamp(camera.rotation.x,min_range,max_range )
